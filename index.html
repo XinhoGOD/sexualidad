@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Métodos Anticonceptivos en México</title>
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Narrative and Structure Plan: The infographic follows a narrative structure designed to guide the user from general awareness to specific knowledge and deeper analysis. It begins with a high-impact "Panorama General" using large, clear statistics to establish the current context in Mexico. Next, the "Explora los Métodos" section acts as an interactive library, allowing users to actively engage with the information by filtering based on their interests, promoting self-directed learning. The core analytical piece, "¿Por Qué la Diferencia de Género?", is presented as an interactive accordion to deconstruct a complex, multi-faceted issue into digestible thematic sections (biological, social, historical). This prevents overwhelming the user. The story concludes with "Uso por Método en México," a data visualization section that provides concrete evidence of national trends. This top-down approach (macro-view -> specific options -> deep analysis -> data validation) creates a coherent and compelling educational journey. -->
+    <!-- Visualization Choices: 
+        1.  Data Point: Key national statistics on contraceptive use. Goal: Inform. Chosen Visualization: Large "Key Metric" cards (HTML/Tailwind). Justification: Delivers critical data points with maximum visual impact and immediate clarity, serving as an effective hook. Method: Styled HTML. CONFIRMED: NO SVG.
+        2.  Data Point: Descriptions and types of available contraceptive methods. Goal: Organize. Chosen Visualization: A filterable grid of info cards. Justification: This interactive format is more engaging than a static list and empowers users to explore the information that is most relevant to them, enhancing usability. Method: HTML/CSS/JS. CONFIRMED: NO SVG.
+        3.  Data Point: Reasons for gender disparity in contraceptive options. Goal: Organize/Explain. Chosen Visualization: An HTML/CSS/JS accordion component. Justification: It breaks a complex, multi-layered topic into distinct, manageable sections, allowing the user to process information sequentially without being overwhelmed by a wall of text. Method: Styled HTML with JS for interaction. CONFIRMED: NO SVG, NO MERMAID JS.
+        4.  Data Point: Prevalence rates of the most common contraceptive methods in Mexico. Goal: Compare. Chosen Visualization: A horizontal bar chart. Justification: This is the ideal format for comparing the magnitude of different categories, clearly showing which methods are most popular. Library/Method: Chart.js on a Canvas element. CONFIRMED: NO SVG.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB;
+            color: #1f2937;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 500px;
+        }
+        .section-title {
+            color: #0B3954;
+        }
+        .accent-color {
+            color: #087E8B;
+        }
+        .accent-bg {
+            background-color: #087E8B;
+        }
+        .highlight-color {
+            color: #FF5A5F;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold section-title">Análisis de Anticoncepción</h1>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                <a href="#panorama" class="hover:text-black transition-colors">Panorama</a>
+                <a href="#metodos" class="hover:text-black transition-colors">Métodos</a>
+                <a href="#diferencia" class="hover:text-black transition-colors">Análisis</a>
+                <a href="#estadisticas" class="hover:text-black transition-colors">Estadísticas</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section id="panorama" class="text-center py-16">
+            <h2 class="text-4xl md:text-5xl font-bold section-title mb-4">Panorama General en México</h2>
+            <p class="max-w-3xl mx-auto text-gray-600 mb-12">
+                La planificación familiar es un componente clave de la salud pública y el bienestar individual. Analicemos los datos más relevantes que definen el uso de métodos anticonceptivos en el país y su impacto en la sociedad.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[#087E8B]">
+                    <p class="text-5xl font-bold accent-color mb-3">75.6%</p>
+                    <h3 class="font-semibold text-gray-800">Prevalencia Nacional</h3>
+                    <p class="text-sm text-gray-500 mt-1">De mujeres en edad fértil y con pareja utilizan un método anticonceptivo.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[#FF5A5F]">
+                    <p class="text-5xl font-bold highlight-color mb-3">>15</p>
+                    <h3 class="font-semibold text-gray-800">Opciones para la Mujer</h3>
+                    <p class="text-sm text-gray-500 mt-1">Frente a 2 métodos principales para el hombre (condón y vasectomía).</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[#0B3954]">
+                    <p class="text-5xl font-bold text-[#0B3954] mb-3">#1</p>
+                    <h3 class="font-semibold text-gray-800">Método Más Común</h3>
+                    <p class="text-sm text-gray-500 mt-1">La Oclusión Tubaria Bilateral (OTB) es el método permanente más utilizado por las mujeres.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="metodos" class="py-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-center section-title mb-4">Explora los Métodos Anticonceptivos</h2>
+            <p class="max-w-3xl mx-auto text-gray-600 mb-12 text-center">
+                Desde opciones hormonales hasta métodos de barrera y permanentes, la gama de anticonceptivos es amplia. Utiliza los filtros para navegar y conocer las características, efectividad y a quién está dirigido cada uno.
+            </p>
+            <div id="method-filters" class="flex flex-wrap justify-center gap-3 mb-10">
+                <button data-filter="all" class="filter-btn active accent-bg text-white px-5 py-2 rounded-full text-sm font-semibold">Todos</button>
+                <button data-filter="hormonal" class="filter-btn bg-white text-gray-700 px-5 py-2 rounded-full text-sm font-semibold border hover:bg-gray-100">Hormonales</button>
+                <button data-filter="barrera" class="filter-btn bg-white text-gray-700 px-5 py-2 rounded-full text-sm font-semibold border hover:bg-gray-100">De Barrera</button>
+                <button data-filter="permanente" class="filter-btn bg-white text-gray-700 px-5 py-2 rounded-full text-sm font-semibold border hover:bg-gray-100">Permanentes</button>
+            </div>
+            <div id="methods-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+        </section>
+        
+        <section id="diferencia" class="py-16 bg-[#BFD7EA]/20 rounded-xl">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center section-title mb-4">Análisis: ¿Por Qué la Diferencia de Género?</h2>
+                <p class="max-w-3xl mx-auto text-gray-600 mb-12 text-center">
+                    La notable disparidad en el número de anticonceptivos disponibles para mujeres en comparación con los hombres no es casual. Es el resultado de una compleja interacción de factores biológicos, históricos y socioculturales que han guiado la investigación científica y la aceptación social.
+                </p>
+                <div id="accordion-container" class="space-y-4">
+                </div>
+            </div>
+        </section>
+        
+        <section id="estadisticas" class="py-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-center section-title mb-4">Uso por Método en México</h2>
+            <p class="max-w-3xl mx-auto text-gray-600 mb-12 text-center">
+                La siguiente gráfica ilustra la prevalencia de los métodos anticonceptivos más utilizados por la población femenina en México. Estos datos reflejan las preferencias, el acceso a servicios de salud y las decisiones reproductivas a nivel nacional.
+            </p>
+            <div class="bg-white p-4 sm:p-6 md:p-8 rounded-xl shadow-lg">
+                <div class="chart-container">
+                    <canvas id="usageChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#0B3954] text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center text-sm text-gray-300">
+            <p>Esta es una infografía interactiva con fines educativos, desarrollada como una herramienta de análisis de la salud pública en México.</p>
+            <p class="mt-2 opacity-70">Datos de referencia basados en la Encuesta Nacional de Salud y Nutrición (ENSANUT) y guías de planificación familiar del IMSS.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const methodsData = [
+                { name: 'Píldoras Anticonceptivas', category: 'hormonal', user: 'mujer', details: 'Ingesta diaria de hormonas para inhibir la ovulación. Efectividad: 99% (uso perfecto).' },
+                { name: 'Condón Masculino', category: 'barrera', user: 'hombre', details: 'Funda de látex que impide el paso de espermatozoides y protege contra ITS. Efectividad: 85-98%.' },
+                { name: 'DIU Hormonal', category: 'hormonal', user: 'mujer', details: 'Dispositivo intrauterino que libera progestina. Dura de 3 a 7 años. Efectividad: >99%.' },
+                { name: 'Implante Subdérmico', category: 'hormonal', user: 'mujer', details: 'Pequeña varilla en el brazo que libera hormonas. Dura hasta 3 años. Efectividad: >99%.' },
+                { name: 'Oclusión Tubaria Bilateral (OTB)', category: 'permanente', user: 'mujer', details: 'Procedimiento quirúrgico para ligar las trompas de Falopio. Irreversible. Efectividad: >99%.' },
+                { name: 'Vasectomía', category: 'permanente', user: 'hombre', details: 'Procedimiento quirúrgico para bloquear los conductos deferentes. Efectividad: >99%.' },
+                { name: 'DIU de Cobre', category: 'barrera', user: 'mujer', details: 'Dispositivo intrauterino sin hormonas que impide la fecundación. Dura hasta 10 años. Efectividad: >99%.' },
+                { name: 'Inyección Anticonceptiva', category: 'hormonal', user: 'mujer', details: 'Inyección de hormonas aplicada mensual o trimestralmente. Efectividad: 94-99%.'},
+                { name: 'Parche Anticonceptivo', category: 'hormonal', user: 'mujer', details: 'Se adhiere a la piel y libera hormonas. Se cambia semanalmente. Efectividad: 91-99%.'}
+            ];
+
+            const accordionData = [
+                { title: 'Factores Biológicos y Fisiológicos', content: 'El ciclo reproductivo femenino presenta múltiples ventanas para la intervención (inhibir la ovulación, espesar el moco cervical, impedir la implantación), lo cual ha abierto más vías para el desarrollo de métodos. En contraste, la producción masculina de esperma es un proceso masivo y continuo, haciendo que su supresión segura y reversible sin afectar la testosterona sea un desafío farmacológico mucho mayor.' },
+                { title: 'Inercia Histórica y Social', content: 'Desde la revolución sexual, la responsabilidad del control natal ha recaído culturalmente sobre la mujer. Esto canalizó la inversión, la investigación y la presión social hacia la creación de métodos femeninos. Esta inercia histórica significa que llevamos décadas de ventaja en investigación y desarrollo de anticonceptivos para mujeres.' },
+                { title: 'Percepción de Riesgo y Efectos Secundarios', content: 'La industria farmacéutica y la sociedad han mostrado una mayor tolerancia a los efectos secundarios (cambios de humor, acné, aumento de peso) en los anticonceptivos femeninos. Ensayos clínicos para métodos masculinos han sido detenidos por efectos secundarios que son considerados aceptables y comunes en los métodos para mujeres que se comercializan actualmente.' }
+            ];
+
+            const methodsContainer = document.getElementById('methods-container');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            const renderMethods = (filter = 'all') => {
+                methodsContainer.innerHTML = '';
+                const filtered = methodsData.filter(m => filter === 'all' || m.category === filter);
+                filtered.forEach(method => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-lg shadow-md p-6 border-l-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1';
+                    card.style.borderLeftColor = method.user === 'hombre' ? '#FF5A5F' : '#087E8B';
+                    card.innerHTML = `
+                        <h3 class="font-bold text-lg text-gray-800 mb-2">${method.name}</h3>
+                        <div class="flex items-center gap-2 mb-3">
+                             <span class="text-xs font-semibold capitalize px-2 py-0.5 rounded-full ${method.category === 'hormonal' ? 'bg-blue-100 text-blue-800' : method.category === 'barrera' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">${method.category}</span>
+                             <span class="text-xs font-semibold capitalize px-2 py-0.5 rounded-full ${method.user === 'mujer' ? 'bg-teal-100 text-teal-800' : 'bg-red-100 text-red-800'}">${method.user}</span>
+                        </div>
+                        <p class="text-sm text-gray-600">${method.details}</p>
+                    `;
+                    methodsContainer.appendChild(card);
+                });
+            };
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'accent-bg', 'text-white');
+                        btn.classList.add('bg-white', 'text-gray-700');
+                    });
+                    button.classList.add('active', 'accent-bg', 'text-white');
+                    button.classList.remove('bg-white', 'text-gray-700');
+                    renderMethods(button.dataset.filter);
+                });
+            });
+
+            const accordionContainer = document.getElementById('accordion-container');
+            accordionData.forEach((item, index) => {
+                const accordionItem = document.createElement('div');
+                accordionItem.className = 'bg-white rounded-lg shadow-sm overflow-hidden';
+                accordionItem.innerHTML = `
+                    <button class="w-full text-left p-5 flex justify-between items-center font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none">
+                        <span>${item.title}</span>
+                        <span class="transform transition-transform duration-300 text-xl accent-color">+</span>
+                    </button>
+                    <div class="accordion-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="p-5 pt-0 text-gray-600">${item.content}</p>
+                    </div>
+                `;
+                accordionContainer.appendChild(accordionItem);
+            });
+            
+            accordionContainer.addEventListener('click', (e) => {
+                const button = e.target.closest('button');
+                if (!button) return;
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('span:last-child');
+                const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = '0px');
+                document.querySelectorAll('button span:last-child').forEach(i => i.classList.remove('rotate-45'));
+
+                if (!isOpen) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.add('rotate-45');
+                }
+            });
+            
+            const processLabel = (label) => {
+                if (label.length <= 16) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+
+            const chartLabels = ['Oclusión Tubaria Bilateral (OTB)', 'DIU (Cobre y Hormonal)', 'Condón Masculino', 'Implante Subdérmico', 'Píldoras', 'Vasectomía', 'Inyección Mensual/Trimestral'];
+            const processedChartLabels = chartLabels.map(processLabel);
+            const chartData = [35.3, 15.5, 12.1, 7.9, 5.2, 4.8, 4.5];
+
+            const ctx = document.getElementById('usageChart').getContext('2d');
+            const usageChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: processedChartLabels,
+                    datasets: [{
+                        label: 'Prevalencia de Uso (%)',
+                        data: chartData,
+                        backgroundColor: ['#087E8B', '#5DB8B2', '#BFD7EA', '#0B3954', '#3E6587', '#FF5A5F', '#D88A8D'],
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false,
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                callback: function(value) { return value + '%'; }
+                            }
+                        },
+                        y: {
+                           grid: {
+                                display: false,
+                                drawBorder: false,
+                            } 
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0B3954',
+                            titleFont: { size: 14, weight: 'bold' },
+                            bodyFont: { size: 12 },
+                            padding: 12,
+                            cornerRadius: 6,
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    return Array.isArray(label) ? label.join(' ') : label;
+                                },
+                                label: function(context) {
+                                    return `Prevalencia: ${context.parsed.x}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            renderMethods();
+        });
+    </script>
+</body>
+</html>
+
